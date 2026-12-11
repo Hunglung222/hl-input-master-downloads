@@ -3,7 +3,7 @@
   "note": "HL Input Master 內建語音的下載清單。改這個檔案（加新模型）推上 main，自動流程會更新 voice-catalog.json，程式下次開語音頁就會看到，不用出新版。url 空白 = 檔案放在本專案的 voice-v1 Release。",
   "handy_version": "0.10.3",
   "handy": {"file": "Handy_0.10.3_x64-setup.exe", "size": 17215632, "sha256": "aefe94ed92b2caa89813827fbc08e230b2809edda9c381a0f7e576353d7d437a", "url": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64-setup.exe", "mirror": true},
-  "punct": {"file": "HL標點模型包-v1-windows.zip", "url": ""},
+  "punct": {"file": "HL-punct-pack-v1-windows.zip", "url": ""},
   "default_model": "TEA-ASR-1.1-mini-Q5_K_M",
   "models": [
     {"id": "TEA-ASR-1.1-mini-Q5_K_M", "name": "TEA-ASR（台灣中文，建議）", "note": "台灣口音與中英夾雜準、速度快；約 650 MB", "hints": true, "file": "TEA-ASR-1.1-mini-Q5_K_M.gguf", "url": ""},

@@ -45,7 +45,9 @@ jobs:
 
       - name: 標點模型包（合併分割檔）
         run: |
-          cat punct-pack/HL標點模型包-v1-windows.zip.part* > "out/HL標點模型包-v1-windows.zip"
+          # Release 的檔名只能用英文（中文字會被拿掉），所以換個英文檔名放上去。
+          cat punct-pack/HL標點模型包-v1-windows.zip.part* > "out/HL-punct-pack-v1-windows.zip"
+          gh release delete-asset "$TAG" "HL.-v1-windows.zip" -y 2>/dev/null || true
           ls -la out
 
       - name: 官方檔案放一份（mirror）
