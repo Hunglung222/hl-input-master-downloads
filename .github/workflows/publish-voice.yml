@@ -208,3 +208,44 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "更新 voice-catalog.json"
           git push
+
+      - name: 離線語音包（公司網路擋下載時用）
+        run: |
+          # 一個 zip 就能裝好語音：Handy 安裝檔 + 建議模型 + 標點模型包（不壓縮，程式用檔名和檢查碼認檔案）。
+          # 檔名只能用英文（Release 會拿掉中文）；zip 裡的資料夾叫「HL語音包」。
+          python3 - <<'PY'
+          import json, os, subprocess, zipfile, hashlib
+          cat = json.load(open("voice-catalog.json", encoding="utf-8"))
+          model = next(m for m in cat["models"] if m["id"] == cat["default_model"])
+          want = [cat["handy"], model["dl"], cat["punct"]]
+          name = f"HL-voice-pack-v{cat['version']}-{model['id']}.zip"
+          have = set(open("have.txt", encoding="utf-8").read().split())
+          if name in have and os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch":
+              print("已經有", name); raise SystemExit
+          os.makedirs("pack", exist_ok=True)
+          for d in want:
+              p = os.path.join("out", d["file"])
+              if not os.path.exists(p):
+                  subprocess.run(["gh", "release", "download", os.environ["TAG"], "-p", d["file"], "-D", "pack", "--clobber"], check=True)
+                  p = os.path.join("pack", d["file"])
+              h = hashlib.sha256()
+              with open(p, "rb") as f:
+                  for b in iter(lambda: f.read(1 << 20), b""):
+                      h.update(b)
+              assert os.path.getsize(p) == d["size"] and h.hexdigest() == d["sha256"], d["file"]
+              d["path"] = p
+          readme = (
+              "HL Input Master 離線語音包\r\n\r\n"
+              "用法：打開 HL Input Master →「語音」頁 →「從檔案安裝離線語音包…」→ 選這個 zip（不用解壓縮）。\r\n"
+              "公司網路擋下載時用。裡面有：\r\n"
+              + "".join(f"- {d['file']}\r\n" for d in want)
+              + "\r\n授權：Handy（MIT）、TEA-ASR（MIT，基礎模型 Qwen3-ASR Apache-2.0）、標點模型包（見包內授權說明）。\r\n"
+          )
+          with zipfile.ZipFile(name, "w", zipfile.ZIP_STORED, allowZip64=True) as z:
+              z.writestr("HL語音包/說明.txt", readme.encode("utf-8"))
+              for d in want:
+                  z.write(d["path"], "HL語音包/" + d["file"])
+          print(name, os.path.getsize(name))
+          open("pack-name.txt", "w").write(name)
+          PY
+          [ -f pack-name.txt ] && gh release upload "$TAG" --clobber "$(cat pack-name.txt)" || true
