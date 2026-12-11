@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "note": "HL Input Master 內建語音的下載清單。改這個檔案（加新模型）推上 main，自動流程會更新 voice-catalog.json，程式下次開語音頁就會看到，不用出新版。url 空白 = 檔案放在本專案的 voice-v1 Release。",
+  "handy_version": "0.10.3",
+  "handy": {"file": "Handy_0.10.3_x64-setup.exe", "size": 17215632, "sha256": "aefe94ed92b2caa89813827fbc08e230b2809edda9c381a0f7e576353d7d437a", "url": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64-setup.exe", "mirror": true},
+  "punct": {"file": "HL標點模型包-v1-windows.zip", "url": ""},
+  "default_model": "TEA-ASR-1.1-mini-Q5_K_M",
+  "models": [
+    {"id": "TEA-ASR-1.1-mini-Q5_K_M", "name": "TEA-ASR（台灣中文，建議）", "note": "台灣口音與中英夾雜準、速度快；約 650 MB", "hints": true, "file": "TEA-ASR-1.1-mini-Q5_K_M.gguf", "url": ""},
+    {"id": "SenseVoiceSmall-Q8_0", "name": "SenseVoice（最快）", "note": "反應最快、錯字比較多，不吃提示詞；約 250 MB", "hints": false, "file": "SenseVoiceSmall-Q8_0.gguf", "size": 252684608, "sha256": "6c759ee4c9748c9b3f7a5a60ca74f0f7e685fb9d45d1378fce7cfd62f59adf29", "url": "https://huggingface.co/handy-computer/SenseVoiceSmall-gguf/resolve/4a08b8e900b38a977e32eb08d5d0697d6e72ba04/SenseVoiceSmall-Q8_0.gguf", "mirror": true},
+    {"id": "Qwen3-ASR-0.6B-Q8_0", "name": "Qwen3-ASR 0.6B", "note": "通用中文模型，速度和 TEA 差不多；約 850 MB", "hints": true, "file": "Qwen3-ASR-0.6B-Q8_0.gguf", "size": 850423456, "sha256": "f081b2d5e23bd669d92cc331d722a8a0681943b8e6f34b48996fd5c319b5acd8", "url": "https://huggingface.co/handy-computer/Qwen3-ASR-0.6B-gguf/resolve/e4e16599b900eb0cb36e524514756bb92eb092b7/Qwen3-ASR-0.6B-Q8_0.gguf", "mirror": true},
+    {"id": "TEA-ASR-1.1-mini-Q4_K_M", "name": "TEA-ASR 小型（舊電腦）", "note": "比建議版本小一點、錯字略多；約 590 MB", "hints": true, "file": "TEA-ASR-1.1-mini-Q4_K_M.gguf", "url": ""}
+  ]
+}

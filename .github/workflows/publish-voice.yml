@@ -1,0 +1,208 @@
+# 把 HL Input Master 內建語音要下載的檔案放上 Release「voice-v1」，並產生 voice-catalog.json（程式讀這個清單）。
+# - Handy 安裝檔、SenseVoice、Qwen3-ASR 0.6B：從官方下載後再放一份在這裡（公司網路擋 Hugging Face 時用）。
+# - TEA-ASR：從 Hugging Face 原始模型用 transcribe.cpp 轉成 GGUF（Release 已經有就不重轉）。
+# - 標點模型包：repo 裡的 punct-pack/ 兩個分割檔合併。
+# 要加新模型：改 catalog-src.json 推上 main 即可。
+name: Publish voice downloads
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["catalog-src.json", "punct-pack/**", ".github/workflows/publish-voice.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-voice
+  cancel-in-progress: false
+
+env:
+  TAG: voice-v1
+  TCPP_REF: v0.4.2
+  TEA_MODEL: JacobLinCool/TEA-ASR-1.1-mini
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Release 已有的檔案
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "HL Input Master 語音下載 v1" --notes "HL Input Master 內建語音用的檔案（自動產生）。一般使用者不用手動下載：程式會自動抓。公司網路擋下載時，請改用離線語音包。"
+          gh release view "$TAG" --json assets --jq '.assets[].name' | tee have.txt
+          mkdir -p out
+
+      - name: 標點模型包（合併分割檔）
+        run: |
+          cat punct-pack/HL標點模型包-v1-windows.zip.part* > "out/HL標點模型包-v1-windows.zip"
+          ls -la out
+
+      - name: 官方檔案放一份（mirror）
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, hashlib, os
+          src = json.load(open("catalog-src.json", encoding="utf-8"))
+          have = set(open("have.txt", encoding="utf-8").read().split())
+          items = [src["handy"]] + src["models"]
+          for it in items:
+              if not it.get("mirror") or not it.get("url") or it["file"] in have:
+                  continue
+              dst = os.path.join("out", it["file"])
+              subprocess.run(["curl", "-fL", "--retry", "3", "-o", dst, it["url"]], check=True)
+              h = hashlib.sha256(open(dst, "rb").read()).hexdigest()
+              assert os.path.getsize(dst) == it["size"] and h == it["sha256"], (it["file"], h)
+              print("ok", it["file"])
+          PY
+          ls -la out
+
+      - name: 需不需要轉 TEA
+        id: need
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          src = json.load(open("catalog-src.json", encoding="utf-8"))
+          have = set(open("have.txt", encoding="utf-8").read().split())
+          qs = [m["file"].rsplit("-", 1)[1].removesuffix(".gguf") for m in src["models"]
+                if m["file"].startswith("TEA-ASR-1.1-mini-") and not m.get("url") and m["file"] not in have]
+          print("quants=" + " ".join(qs))
+          PY
+          cat "$GITHUB_OUTPUT"
+
+      - name: Checkout transcribe.cpp
+        if: steps.need.outputs.quants != ''
+        uses: actions/checkout@v4
+        with:
+          repository: handy-computer/transcribe.cpp
+          ref: ${{ env.TCPP_REF }}
+          path: tcpp
+
+      - uses: actions/setup-python@v5
+        if: steps.need.outputs.quants != ''
+        with:
+          python-version: "3.12"
+
+      - name: 轉換 TEA-ASR
+        if: steps.need.outputs.quants != ''
+        env:
+          QUANTS: ${{ steps.need.outputs.quants }}
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install "gguf>=0.10" "huggingface-hub>=0.30" librosa "numpy>=1.26" "safetensors>=0.4" soundfile
+          python - <<'PY'
+          import json, os, shutil
+          from huggingface_hub import snapshot_download, hf_hub_download
+          d = snapshot_download(os.environ["TEA_MODEL"], local_dir="src-model")
+          base = {f: hf_hub_download("Qwen/Qwen3-ASR-0.6B", f, local_dir="base-tok") for f in ["vocab.json", "merges.txt", "tokenizer_config.json"]}
+          for f in ["vocab.json", "merges.txt"]:
+              if not os.path.exists(f"{d}/{f}"):
+                  shutil.copy(base[f], f"{d}/{f}")
+          if not os.path.exists(f"{d}/chat_template.json") and os.path.exists(f"{d}/chat_template.jinja"):
+              json.dump({"chat_template": open(f"{d}/chat_template.jinja", encoding="utf-8").read()}, open(f"{d}/chat_template.json", "w", encoding="utf-8"), ensure_ascii=False)
+          tc = json.load(open(f"{d}/tokenizer_config.json", encoding="utf-8"))
+          bc = json.load(open(base["tokenizer_config.json"], encoding="utf-8"))
+          ta = {k: v.get("content") for k, v in tc.get("added_tokens_decoder", {}).items()}
+          ba = {k: v.get("content") for k, v in bc.get("added_tokens_decoder", {}).items()}
+          if ta != ba or any(tc.get(k) is None and bc.get(k) is not None for k in ["eos_token", "audio_bos_token", "audio_eos_token", "audio_token"]):
+              shutil.copy(base["tokenizer_config.json"], f"{d}/tokenizer_config.json")
+          PY
+          NAME=$(basename "$TEA_MODEL")
+          VARIANT=$(echo "$NAME" | tr 'A-Z' 'a-z')
+          python - "$VARIANT" "$NAME" <<'PY'
+          import sys, pathlib
+          p = pathlib.Path("tcpp/scripts/convert-qwen3_asr.py")
+          s = p.read_text(encoding="utf-8")
+          anchor = '"qwen3-asr-1.7b": "Qwen3-ASR 1.7B",'
+          assert anchor in s
+          s = s.replace(anchor, anchor + f'\n                "{sys.argv[1]}": "{sys.argv[2].replace("-", " ")} (Taiwan)",', 1)
+          p.write_text(s, encoding="utf-8")
+          PY
+          python tcpp/scripts/convert-qwen3_asr.py src-model "bf16.gguf" --repo-id "$TEA_MODEL" --variant "$VARIANT"
+          cmake -S tcpp -B build -DTRANSCRIBE_BUILD_TOOLS=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build build -j 4 --target transcribe-quantize transcribe-cli
+          for q in $QUANTS; do
+            build/bin/transcribe-quantize bf16.gguf "out/${NAME}-${q}.gguf" --quant $q
+            out=$(build/bin/transcribe-cli -m "out/${NAME}-${q}.gguf" -l zh tcpp/samples/zh-short.wav 2>/dev/null || true)
+            echo "$q: $(echo "$out" | grep '^text:')"
+            echo "$out" | grep '^text:' | grep -qP '[\x{4e00}-\x{9fff}]{4}' || { echo "沒有中文輸出"; exit 1; }
+          done
+          rm -f bf16.gguf
+          ls -la out
+
+      - name: 上傳到 Release
+        run: |
+          ls out/* >/dev/null 2>&1 && gh release upload "$TAG" --clobber out/* || echo "沒有新檔案"
+          gh release view "$TAG" --json assets --jq '.assets[] | "\(.name)\t\(.size)\t\(.digest // "")"' | tee assets.tsv
+
+      - name: 產生 voice-catalog.json
+        run: |
+          python3 - <<'PY'
+          import json, os, hashlib, subprocess
+          src = json.load(open("catalog-src.json", encoding="utf-8"))
+          repo = os.environ["GITHUB_REPOSITORY"]
+          tag = os.environ["TAG"]
+          assets = {}
+          for line in open("assets.tsv", encoding="utf-8"):
+              n, s, d = (line.rstrip("\n").split("\t") + ["", ""])[:3]
+              assets[n] = (int(s), d.removeprefix("sha256:"))
+          def sha_of(name):
+              p = os.path.join("out", name)
+              if os.path.exists(p):
+                  h = hashlib.sha256()
+                  with open(p, "rb") as f:
+                      for b in iter(lambda: f.read(1 << 20), b""):
+                          h.update(b)
+                  return os.path.getsize(p), h.hexdigest()
+              s, d = assets.get(name, (0, ""))
+              if not d:
+                  subprocess.run(["gh", "release", "download", tag, "-p", name, "-D", "tmpdl", "--clobber"], check=True)
+                  p = os.path.join("tmpdl", name)
+                  h = hashlib.sha256(open(p, "rb").read()).hexdigest()
+                  s = os.path.getsize(p)
+                  os.remove(p)
+                  return s, h
+              return s, d
+          rel = f"https://github.com/{repo}/releases/download/{tag}/"
+          def dl(it):
+              urls = []
+              if it.get("url"):
+                  urls.append(it["url"])
+              if (not it.get("url") or it.get("mirror")) and it["file"] in assets:
+                  urls.append(rel + it["file"])
+              if it.get("size") and it.get("sha256"):
+                  size, sha = it["size"], it["sha256"]
+              else:
+                  size, sha = sha_of(it["file"])
+              assert urls and size and len(sha) == 64, it
+              return {"file": it["file"], "size": size, "sha256": sha, "urls": urls}
+          cat = {
+              "version": src["version"],
+              "handy_version": src["handy_version"],
+              "handy": dl(src["handy"]),
+              "punct": dl(src["punct"]),
+              "default_model": src["default_model"],
+              "models": [{"id": m["id"], "name": m["name"], "note": m["note"], "hints": m["hints"], "dl": dl(m)} for m in src["models"]],
+          }
+          json.dump(cat, open("voice-catalog.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+          print(open("voice-catalog.json", encoding="utf-8").read())
+          PY
+          gh release upload "$TAG" --clobber voice-catalog.json
+
+      - name: 清單寫回 main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add voice-catalog.json
+          git diff --cached --quiet && exit 0
+          git commit -m "更新 voice-catalog.json"
+          git push
