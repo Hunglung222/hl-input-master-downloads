@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "handy_version": "0.10.3",
+  "handy": {
+    "file": "Handy_0.10.3_x64-setup.exe",
+    "size": 17215632,
+    "sha256": "aefe94ed92b2caa89813827fbc08e230b2809edda9c381a0f7e576353d7d437a",
+    "urls": [
+      "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_x64-setup.exe",
+      "https://github.com/Hunglung222/hl-input-master-downloads/releases/download/voice-v1/Handy_0.10.3_x64-setup.exe"
+    ]
+  },
+  "punct": {
+    "file": "HL-punct-pack-v1-windows.zip",
+    "size": 70054646,
+    "sha256": "3aecce90a8fdf8a640fbe84edc88ac51043e3942593729f6c81a964c02468a77",
+    "urls": [
+      "https://github.com/Hunglung222/hl-input-master-downloads/releases/download/voice-v1/HL-punct-pack-v1-windows.zip"
+    ]
+  },
+  "default_model": "TEA-ASR-1.1-mini-Q5_K_M",
+  "models": [
+    {
+      "id": "TEA-ASR-1.1-mini-Q5_K_M",
+      "name": "TEA-ASR（台灣中文，建議）",
+      "note": "台灣口音與中英夾雜準、速度快；約 650 MB",
+      "hints": true,
+      "dl": {
+        "file": "TEA-ASR-1.1-mini-Q5_K_M.gguf",
+        "size": 645356320,
+        "sha256": "ad12a029ba29cde0f469c8ef8af84bc37ab2d0a8e477f05dc5f4352c0166bd7f",
+        "urls": [
+          "https://github.com/Hunglung222/hl-input-master-downloads/releases/download/voice-v1/TEA-ASR-1.1-mini-Q5_K_M.gguf"
+        ]
+      }
+    },
+    {
+      "id": "SenseVoiceSmall-Q8_0",
+      "name": "SenseVoice（最快）",
+      "note": "反應最快、錯字比較多，不吃提示詞；約 250 MB",
+      "hints": false,
+      "dl": {
+        "file": "SenseVoiceSmall-Q8_0.gguf",
+        "size": 252684608,
+        "sha256": "6c759ee4c9748c9b3f7a5a60ca74f0f7e685fb9d45d1378fce7cfd62f59adf29",
+        "urls": [
+          "https://huggingface.co/handy-computer/SenseVoiceSmall-gguf/resolve/4a08b8e900b38a977e32eb08d5d0697d6e72ba04/SenseVoiceSmall-Q8_0.gguf",
+          "https://github.com/Hunglung222/hl-input-master-downloads/releases/download/voice-v1/SenseVoiceSmall-Q8_0.gguf"
+        ]
+      }
+    },
+    {
+      "id": "Qwen3-ASR-0.6B-Q8_0",
+      "name": "Qwen3-ASR 0.6B",
+      "note": "通用中文模型，速度和 TEA 差不多；約 850 MB",
+      "hints": true,
+      "dl": {
+        "file": "Qwen3-ASR-0.6B-Q8_0.gguf",
+        "size": 850423456,
+        "sha256": "f081b2d5e23bd669d92cc331d722a8a0681943b8e6f34b48996fd5c319b5acd8",
+        "urls": [
+          "https://huggingface.co/handy-computer/Qwen3-ASR-0.6B-gguf/resolve/e4e16599b900eb0cb36e524514756bb92eb092b7/Qwen3-ASR-0.6B-Q8_0.gguf",
+          "https://github.com/Hunglung222/hl-input-master-downloads/releases/download/voice-v1/Qwen3-ASR-0.6B-Q8_0.gguf"
+        ]
+      }
+    },
+    {
+      "id": "TEA-ASR-1.1-mini-Q4_K_M",
+      "name": "TEA-ASR 小型（舊電腦）",
+      "note": "比建議版本小一點、錯字略多；約 590 MB",
+      "hints": true,
+      "dl": {
+        "file": "TEA-ASR-1.1-mini-Q4_K_M.gguf",
+        "size": 589560608,
+        "sha256": "3d2de77ca16e31d49d9c51054273f4821932c4b1192e576820db346d1f48f93f",
+        "urls": [
+          "https://github.com/Hunglung222/hl-input-master-downloads/releases/download/voice-v1/TEA-ASR-1.1-mini-Q4_K_M.gguf"
+        ]
+      }
+    }
+  ]
+}
