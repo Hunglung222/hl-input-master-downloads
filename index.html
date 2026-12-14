@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下載 HL Input Master｜少打字的小幫手</title>
+<style>
+  :root{--blue:#2563eb;--ink:#111827;--sub:#4b5563;--line:#e5e7eb;--bg:#f4f6fa;--warn:#b45309}
+  *{box-sizing:border-box}
+  html{font-size:19px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif;line-height:1.7}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+  header{background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;border-radius:18px;padding:30px 28px;text-align:center}
+  .logo{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:18px;background:#fff;color:var(--blue);font-weight:800;font-size:28px;margin-bottom:8px}
+  h1{margin:4px 0 6px;font-size:1.9rem}
+  header p{margin:4px 0;font-size:1.05rem;opacity:.95}
+  .dl{display:inline-block;margin:22px 0 6px;background:#facc15;color:#1f2937;text-decoration:none;font-weight:800;font-size:1.35rem;padding:18px 40px;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .dl:hover{background:#fde047}
+  .meta{font-size:.85rem;opacity:.9}
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+  .feat div{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.08);text-align:center}
+  .feat b{display:block;font-size:1.05rem;margin-top:4px}
+  .feat span{font-size:2rem}
+  .feat p{margin:4px 0 0;color:var(--sub);font-size:.9rem}
+  h2{font-size:1.4rem;margin:34px 0 12px}
+  .step{background:#fff;border-radius:14px;padding:18px 20px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start}
+  .num{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:1.3rem;display:flex;align-items:center;justify-content:center}
+  .step h3{margin:6px 0 6px;font-size:1.15rem}
+  .step p{margin:6px 0}
+  .fig{margin:10px 0 2px}
+  .fig svg{max-width:100%;height:auto}
+  .note{background:#fffbeb;border-left:5px solid #f59e0b;border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.95rem}
+  details{background:#fff;border-radius:12px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  summary{cursor:pointer;padding:14px 18px;font-weight:700}
+  details>div{padding:0 18px 14px}
+  footer{text-align:center;color:var(--sub);font-size:.8rem;margin-top:40px}
+  @media (max-width:640px){html{font-size:17px}.feat{grid-template-columns:1fr}.step{grid-template-columns:1fr}}
+  svg text{font-family:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo">HL</div>
+  <h1>HL Input Master</h1>
+  <p>幫你「少打字」的 Windows 小幫手：講話變文字、複製過的東西隨時拿回來、打幾個字母變成一整段。</p>
+  <a class="dl" id="dl" href="https://github.com/hunglung222/hl-input-master-downloads/releases/download/app-v1.0.0/HLInputMaster-Setup.exe">⬇ 下載 HL Input Master</a>
+  <div class="meta" id="meta">版本 v1.0.0　｜　Windows 10 / 11　｜　免費、不用帳號</div>
+</header>
+
+<div class="feat">
+  <div><span>🎤</span><b>講話變文字</b><p>按住一個鍵說話，放開就打好字。</p></div>
+  <div><span>📋</span><b>拿回複製過的東西</b><p>按 Ctrl + Shift + V，選一個就貼上。</p></div>
+  <div><span>⌨</span><b>打縮寫</b><p>打 dd; 再按空白，變成今天日期。</p></div>
+</div>
+
+<h2>三個步驟裝好</h2>
+
+<div class="step">
+  <div class="num">1</div>
+  <div>
+    <h3>按上面的黃色按鈕下載</h3>
+    <p>會下載一個叫 <b>HLInputMaster-Setup.exe</b> 的檔案。瀏覽器如果說「<b>不常被下載</b>」，按「<b>保留</b>」就好（有時候藏在 ⋮ 或 ⋯ 選單裡）。這是因為這個小程式還不算有名，<b>不是病毒</b>。</p>
+    <div class="fig">
+      <svg viewBox="0 0 600 120" width="600" role="img" aria-label="下載警告，按保留">
+        <rect x="2" y="2" width="596" height="116" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
+        <text x="20" y="44" font-size="22">⚠</text>
+        <text x="54" y="42" font-size="16" fill="#111" font-weight="bold">HLInputMaster-Setup.exe</text>
+        <text x="54" y="68" font-size="14" fill="#92400e">這個檔案不常被下載</text>
+        <rect x="380" y="62" width="80" height="36" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="420" y="86" font-size="15" fill="#475569" text-anchor="middle">刪除</text>
+        <rect x="474" y="62" width="96" height="36" rx="6" fill="#e8f0fe" stroke="#f59e0b" stroke-width="3"/><text x="522" y="86" font-size="15" fill="#1e3a8a" text-anchor="middle" font-weight="bold">保留</text>
+      </svg>
+    </div>
+    <div class="note"><b>Edge</b> 按了「保留」還會再問一次：點「顯示更多」→「仍要保留」。</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">2</div>
+  <div>
+    <h3>雙擊下載好的檔案，出現藍色視窗時按「其他資訊」→「仍要執行」</h3>
+    <p>Windows 第一次會跳出藍色的「<b>Windows 已保護您的電腦</b>」。先點「<b>其他資訊</b>」這行字，再按出現的「<b>仍要執行</b>」。只有這一次會問。</p>
+    <div class="fig">
+      <svg viewBox="0 0 600 170" width="600" role="img" aria-label="藍色警告視窗">
+        <rect x="2" y="2" width="290" height="166" rx="6" fill="#1d5fb8"/>
+        <text x="16" y="38" font-size="16" fill="#fff" font-weight="bold">Windows 已保護您的電腦</text>
+        <rect x="12" y="62" width="86" height="28" rx="5" fill="none" stroke="#fbbf24" stroke-width="3"/>
+        <text x="20" y="82" font-size="14" fill="#fff" text-decoration="underline">其他資訊</text>
+        <text x="106" y="82" font-size="13" fill="#fde68a" font-weight="bold">← ① 先點這裡</text>
+        <rect x="190" y="124" width="88" height="30" rx="3" fill="#fff" fill-opacity=".15" stroke="#fff"/><text x="234" y="144" font-size="13" fill="#fff" text-anchor="middle">不要執行</text>
+        <rect x="308" y="2" width="290" height="166" rx="6" fill="#1d5fb8"/>
+        <text x="322" y="38" font-size="16" fill="#fff" font-weight="bold">Windows 已保護您的電腦</text>
+        <text x="322" y="68" font-size="12" fill="#dbeafe">應用程式: HLInputMaster-Setup.exe</text>
+        <text x="322" y="108" font-size="13" fill="#fde68a" font-weight="bold">② 再按「仍要執行」↓</text>
+        <rect x="390" y="124" width="92" height="30" rx="3" fill="#fff" fill-opacity=".15" stroke="#fbbf24" stroke-width="3"/><text x="436" y="144" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">仍要執行</text>
+        <rect x="496" y="124" width="88" height="30" rx="3" fill="#fff" fill-opacity=".15" stroke="#fff"/><text x="540" y="144" font-size="13" fill="#fff" text-anchor="middle">不要執行</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">3</div>
+  <div>
+    <h3>等幾秒，程式會自己打開</h3>
+    <p>不用按「下一步」，也不需要系統管理員。打開後跟著<b>新手導覽</b>選一件想先學的事、試一次，就可以開始用了。</p>
+    <p>「開始」功能表和桌面都會有 <b>HL Input Master</b>，開機後會在右下角時鐘旁的 <b>^</b> 裡待命。以後有新版本，程式會<b>自己更新</b>。</p>
+  </div>
+</div>
+
+<h2>常見問題</h2>
+
+<details><summary>安全嗎？會不會把我打的字傳出去？</summary><div>
+  <p>不會。程式全部在你的電腦上執行，不需要帳號，不會上傳你打的字、複製的東西或講的話。它只會連到這個下載網站檢查有沒有新版本，以及第一次設定語音時下載語音模型。</p>
+</div></details>
+
+<details><summary>為什麼 Windows 和瀏覽器會跳警告？</summary><div>
+  <p>Windows 會對「還沒向微軟付費簽章、下載的人還不多」的程式先警告一次。HL Input Master 是個人做的免費小工具，所以會看到這個警告。照上面第 1、2 步按就好，只有第一次會問。</p>
+</div></details>
+
+<details><summary>以前裝過舊版，要先移除嗎？</summary><div>
+  <p>不用。直接下載裝新版，第一次打開時會自己把舊版換掉，你的常用文字、縮寫、設定、語音詞庫都會保留。以前解壓縮的資料夾和 zip 檔可以刪掉。</p>
+</div></details>
+
+<details><summary>公司電腦可以裝嗎？</summary><div>
+  <p>大多可以：它裝在你自己的使用者資料夾，不需要系統管理員。如果公司電腦完全不允許執行下載的程式，請先問公司 IT。</p>
+</div></details>
+
+<details><summary>怎麼移除？</summary><div>
+  <p>Windows「<b>設定</b>」→「<b>應用程式</b>」→ 找到 <b>HL Input Master</b> →「<b>解除安裝</b>」。你的資料會留著，之後重裝就回來了。</p>
+</div></details>
+
+<details><summary>裝好以後不知道怎麼用</summary><div>
+  <p>程式裡就有教學：主視窗左邊「<b>❓ 說明</b>」頁最上面有《5分鐘上手》和《圖解手冊》，一頁只教一件事。</p>
+</div></details>
+
+<footer>
+  HL Input Master　｜　<a href="https://github.com/hunglung222/hl-input-master-downloads/releases">所有版本</a>
+</footer>
+</div>
+
+<script>
+// 讀下載庫的 latest.json，按鈕自動換成最新版本（讀不到就用上面寫好的 v1.0.0）。
+(function () {
+  var base = "https://github.com/hunglung222/hl-input-master-downloads/releases/download/";
+  fetch("https://raw.githubusercontent.com/hunglung222/hl-input-master-downloads/main/latest.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (!j || typeof j.setup_tag !== "string" || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(j.setup_tag) || j.setup_tag.indexOf("..") >= 0) return;
+      document.getElementById("dl").href = base + j.setup_tag + "/HLInputMaster-Setup.exe";
+      if (typeof j.version === "string" && /^[0-9A-Za-z.+-]{1,32}$/.test(j.version)) {
+        document.getElementById("meta").textContent = "版本 v" + j.version + "　｜　Windows 10 / 11　｜　免費、不用帳號";
+      }
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
