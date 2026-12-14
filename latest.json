@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "date": "2026/12/14",
+  "title": "v1.0 正式版：一個 Setup.exe 就裝好，之後會自己更新",
+  "notes": [
+    "一個 Setup.exe 就裝好，不用解壓縮、不需要系統管理員",
+    "之後有新版會自己在背景下載，按「現在更新」就換好",
+    "以前裝的舊版第一次打開時自動搬過來，資料都保留",
+    "多筆貼上照你勾的順序：勾選框顯示 1、2、3…",
+    "首頁「試試看」打 dd; 也會變成日期了"
+  ],
+  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.0",
+  "setup_tag": "app-v1.0.0"
+}
