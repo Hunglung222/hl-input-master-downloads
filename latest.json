@@ -1,14 +1,13 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "date": "2026/12/14",
-  "title": "v1.0 正式版：一個 Setup.exe 就裝好，之後會自己更新",
+  "title": "v1.0.1：錄音框修好，縮小、可以用滑鼠取消",
   "notes": [
-    "一個 Setup.exe 就裝好，不用解壓縮、不需要系統管理員",
-    "之後有新版會自己在背景下載，按「現在更新」就換好",
-    "以前裝的舊版第一次打開時自動搬過來，資料都保留",
-    "多筆貼上照你勾的順序：勾選框顯示 1、2、3…",
-    "首頁「試試看」打 dd; 也會變成日期了"
+    "程式縮在右下角時，錄音框也會出現了",
+    "錄音框變成小小一條，右邊有 ✕ 可以用滑鼠取消",
+    "第二個模型錄音中，再按一次快捷鍵一定會結束",
+    "Esc 被其他程式占用時，改提示用 ✕ 取消"
   ],
-  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.0",
-  "setup_tag": "app-v1.0.0"
+  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.1",
+  "setup_tag": "app-v1.0.1"
 }
