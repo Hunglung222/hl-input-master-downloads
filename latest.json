@@ -1,13 +1,13 @@
 {
-  "version": "1.0.1",
-  "date": "2026/12/14",
-  "title": "v1.0.1：錄音框修好，縮小、可以用滑鼠取消",
+  "version": "1.0.2",
+  "date": "2026/12/15",
+  "title": "v1.0.2：錄音框 ✕ 一按就停、打開程式就檢查更新",
   "notes": [
-    "程式縮在右下角時，錄音框也會出現了",
-    "錄音框變成小小一條，右邊有 ✕ 可以用滑鼠取消",
-    "第二個模型錄音中，再按一次快捷鍵一定會結束",
-    "Esc 被其他程式占用時，改提示用 ✕ 取消"
+    "錄音框的 ✕ 一按就停，馬上可以再錄",
+    "按 ✕ 取消後再錄音，錄音框會正常出現",
+    "第二個模型放開訊號漏掉時，下一次按一定結束",
+    "打開程式就檢查更新，下載好跳通知可以馬上換"
   ],
-  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.1",
-  "setup_tag": "app-v1.0.1"
+  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.2",
+  "setup_tag": "app-v1.0.2"
 }
