@@ -1,13 +1,13 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "date": "2026/12/15",
-  "title": "v1.0.3：打完字錄音框自己收、會動的波形、沒麥克風馬上提醒",
+  "title": "v1.0.4：錄音框重做，跟得上、藍牙耳機不再變小聲",
   "notes": [
-    "打完字錄音框就自己收起來，不用再按 ✕",
-    "錄音框有波形，說話時跟著音量跳動",
-    "沒偵測到麥克風馬上提醒，接回去也會通知",
-    "改成自己按「檢查更新」才更新，平常不會自己上網檢查"
+    "錄音框開始、辨識中、打完字都馬上反應，不會卡在畫面上",
+    "沒聽到聲音或辨識失敗馬上告訴你",
+    "用藍牙耳機講話時聲音不會再變小、變悶",
+    "錄音框換成固定大小的深色膠囊，✕ 第一下就有反應"
   ],
-  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.3",
-  "setup_tag": "app-v1.0.3"
+  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.4",
+  "setup_tag": "app-v1.0.4"
 }
