@@ -1,13 +1,13 @@
 {
-  "version": "1.0.2",
+  "version": "1.0.3",
   "date": "2026/12/15",
-  "title": "v1.0.2：錄音框 ✕ 一按就停、打開程式就檢查更新",
+  "title": "v1.0.3：打完字錄音框自己收、會動的波形、沒麥克風馬上提醒",
   "notes": [
-    "錄音框的 ✕ 一按就停，馬上可以再錄",
-    "按 ✕ 取消後再錄音，錄音框會正常出現",
-    "第二個模型放開訊號漏掉時，下一次按一定結束",
-    "打開程式就檢查更新，下載好跳通知可以馬上換"
+    "打完字錄音框就自己收起來，不用再按 ✕",
+    "錄音框有波形，說話時跟著音量跳動",
+    "沒偵測到麥克風馬上提醒，接回去也會通知",
+    "改成自己按「檢查更新」才更新，平常不會自己上網檢查"
   ],
-  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.2",
-  "setup_tag": "app-v1.0.2"
+  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.3",
+  "setup_tag": "app-v1.0.3"
 }
