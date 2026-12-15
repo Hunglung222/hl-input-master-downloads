@@ -1,13 +1,13 @@
 {
-  "version": "1.0.4",
+  "version": "1.0.5",
   "date": "2026/12/15",
-  "title": "v1.0.4：錄音框重做，跟得上、藍牙耳機不再變小聲",
+  "title": "v1.0.5：錄音框波形跟著你的聲音跳、第二個模型更穩、可以選按鍵方式",
   "notes": [
-    "錄音框開始、辨識中、打完字都馬上反應，不會卡在畫面上",
-    "沒聽到聲音或辨識失敗馬上告訴你",
-    "用藍牙耳機講話時聲音不會再變小、變悶",
-    "錄音框換成固定大小的深色膠囊，✕ 第一下就有反應"
+    "錄音框的波形跟著你真正的音量跳動（不另外開麥克風）",
+    "第二個模型用藍牙耳機按結束不會再卡住",
+    "第二個模型可以選按鍵方式，字直接套用詞庫和標點",
+    "下載頁多了免安裝版（.zip）"
   ],
-  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.4",
-  "setup_tag": "app-v1.0.4"
+  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.5",
+  "setup_tag": "app-v1.0.5"
 }
