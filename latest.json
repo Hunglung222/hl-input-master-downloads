@@ -1,13 +1,15 @@
 {
-  "version": "1.0.5",
+  "version": "1.0.6",
   "date": "2026/12/15",
-  "title": "v1.0.5：錄音框波形跟著你的聲音跳、第二個模型更穩、可以選按鍵方式",
+  "title": "v1.0.6：清除使用痕跡更徹底、音檔轉文字、聊天軟體句尾不加句號",
   "notes": [
-    "錄音框的波形跟著你真正的音量跳動（不另外開麥克風）",
-    "第二個模型用藍牙耳機按結束不會再卡住",
-    "第二個模型可以選按鍵方式，字直接套用詞庫和標點",
-    "下載頁多了免安裝版（.zip）"
+    "「清除使用痕跡」也清掉語音引擎的記錄檔、辨識歷史和錄音檔",
+    "新功能：音檔轉文字（WAV、MP3、M4A、FLAC，離線）",
+    "聊天軟體（LINE、Teams 等）講完一句話，句尾不加句號",
+    "剪貼簿歷史略過密碼、卡號這類敏感內容",
+    "新按鈕「🔄 重置語音」：語音卡住時一鍵恢復（語音頁、系統匣都有）",
+    "第二個模型辨識中可以按 ✕ 取消，打完字剪貼簿會還原"
   ],
-  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.5",
-  "setup_tag": "app-v1.0.5"
+  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.6",
+  "setup_tag": "app-v1.0.6"
 }
