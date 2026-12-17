@@ -1,14 +1,13 @@
 {
-  "version": "1.0.8",
+  "version": "1.0.9",
   "date": "2026/12/17",
-  "title": "v1.0.8：設定面板調整時不會自己關、詞庫頁放大字也看得到詞庫清單",
+  "title": "v1.0.9：提示詞由程式自動挑選，最多送 60 個最有用的",
   "notes": [
-    "「⚙ 設定」面板調外觀、字體大小、開關時不會自己收掉，按「✓ 完成」才關",
-    "詞庫頁整頁可以捲動，放大字也看得到詞庫清單",
-    "詞庫頁②③預設收起來，標題直接顯示目前狀態",
-    "第二個模型單鍵 F8／F9／F10 同時按著 Ctrl／Alt／Shift 不會誤觸",
-    "錄音中按 ✕，喇叭靜音當下就還原"
+    "勾「提示」的詞由程式自動挑最值得的 60 個送給語音引擎",
+    "你自己加的詞優先，其次是最常幫你改的詞",
+    "沒送出的詞照樣替換，詞庫頁標「未送」",
+    "學習修正頁不用再勾「提示」"
   ],
-  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.8",
-  "setup_tag": "app-v1.0.8"
+  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.9",
+  "setup_tag": "app-v1.0.9"
 }
