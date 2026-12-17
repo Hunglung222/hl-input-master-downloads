@@ -1,13 +1,13 @@
 {
-  "version": "1.0.9",
+  "version": "1.0.10",
   "date": "2026/12/17",
-  "title": "v1.0.9：提示詞由程式自動挑選，最多送 60 個最有用的",
+  "title": "v1.0.10：新增打字測驗和打字小遊戲「字怪防線」",
   "notes": [
-    "勾「提示」的詞由程式自動挑最值得的 60 個送給語音引擎",
-    "你自己加的詞優先，其次是最常幫你改的詞",
-    "沒送出的詞照樣替換，詞庫頁標「未送」",
-    "學習修正頁不用再勾「提示」"
+    "首頁「我的打字速度」旁邊可以直接測一下，成績自動存回",
+    "照全民e化運動會的中文看打計分，錯太多不存",
+    "先用「輸入法試打」確認嘸蝦米、注音選字不會算錯",
+    "打字小遊戲「字怪防線」，5 關打到句子魔王"
   ],
-  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.9",
-  "setup_tag": "app-v1.0.9"
+  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.10",
+  "setup_tag": "app-v1.0.10"
 }
