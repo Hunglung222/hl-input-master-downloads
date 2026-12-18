@@ -1,13 +1,13 @@
 {
-  "version": "1.0.10",
-  "date": "2026/12/17",
-  "title": "v1.0.10：新增打字測驗和打字小遊戲「字怪防線」",
+  "version": "1.0.11",
+  "date": "2026/12/18",
+  "title": "v1.0.11：語音指令（實驗）＋ AI 整理不再轉圈圈",
   "notes": [
-    "首頁「我的打字速度」旁邊可以直接測一下，成績自動存回",
-    "照全民e化運動會的中文看打計分，錯太多不存",
-    "先用「輸入法試打」確認嘸蝦米、注音選字不會算錯",
-    "打字小遊戲「字怪防線」，5 關打到句子魔王"
+    "語音指令（實驗，預設關）：複製一段字，按 Ctrl + Alt + Q 說指令，本機 AI 的答案跳在小視窗",
+    "全部在這台電腦跑，文字不會上網",
+    "本機 AI 模型直接在「語音」頁選，AI 整理和語音指令共用",
+    "AI 整理不會再一直轉圈圈，等待時顯示已經等了幾秒"
   ],
-  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.10",
-  "setup_tag": "app-v1.0.10"
+  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.11",
+  "setup_tag": "app-v1.0.11"
 }
