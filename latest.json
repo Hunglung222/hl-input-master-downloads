@@ -1,13 +1,13 @@
 {
-  "version": "1.0.11",
-  "date": "2026/12/18",
-  "title": "v1.0.11：語音指令（實驗）＋ AI 整理不再轉圈圈",
+  "version": "1.0.12",
+  "date": "2026/12/20",
+  "title": "v1.0.12：本機 AI 對話視窗＋ Type Monster 打字遊戲大改版",
   "notes": [
-    "語音指令（實驗，預設關）：複製一段字，按 Ctrl + Alt + Q 說指令，本機 AI 的答案跳在小視窗",
-    "全部在這台電腦跑，文字不會上網",
-    "本機 AI 模型直接在「語音」頁選，AI 整理和語音指令共用",
-    "AI 整理不會再一直轉圈圈，等待時顯示已經等了幾秒"
+    "新的「💬 本機 AI 對話」視窗：打字或用說的一問一答，答案一個字一個字出來，可以停止",
+    "記得最近 3 輪，可以接著說「再短一點」；全部在這台電腦跑，不存檔",
+    "👾 Type Monster 打字遊戲大改版：遊戲大視窗、原創角色墨墨、字怪防線 2.0 和魔王卡紙獸",
+    "新模式「墨墨開外掛」：同一句先手打再用說的，看看語音輸入比打字快幾倍"
   ],
-  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.11",
-  "setup_tag": "app-v1.0.11"
+  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.12",
+  "setup_tag": "app-v1.0.12"
 }
