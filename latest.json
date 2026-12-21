@@ -1,13 +1,13 @@
 {
-  "version": "1.0.14",
-  "date": "2026/12/20",
-  "title": "v1.0.14：截圖＋圖片文字辨識、近音自動對應升級",
+  "version": "1.0.15",
+  "date": "2026/12/21",
+  "title": "v1.0.15：截圖標註（紅框、箭頭、編號章、文字）",
   "notes": [
-    "📸 截圖：按 Ctrl + Alt + S 拖曳拉框，Enter 複製圖片，快選窗按 1 或 Ctrl + V 就能貼上",
-    "🔤 圖片文字辨識：截圖時按 T，或在快選窗的圖片上按 🔤，圖裡的字變成文字直接貼上；在這台電腦辨識，不連網路",
-    "🔊 近音自動對應升級：讀音差一點點也能照詞庫改對，SenseVoice 聽錯的名字也能改回來",
-    "每日備份不再放可以重新下載的模型檔，備份檔小很多"
+    "✏ 截圖標註：Ctrl + Alt + S 拉完框，框下方就有 ▢ 紅框、➜ 箭頭、① 編號、✎ 文字（數字鍵 1～4）",
+    "編號章點一下蓋一個，1、2、3 自動往下編；文字點一下就能打，Ctrl + Enter 或點框外結束",
+    "畫錯按 Ctrl + Z 復原；按 Enter 連標註一起複製，到 LINE、工單 Ctrl + V 貼上",
+    "顏色和粗細自動記住；已經畫了標註時，Esc 要按兩次才會放棄"
   ],
-  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.14",
-  "setup_tag": "app-v1.0.14"
+  "page": "https://github.com/hunglung222/hl-input-master-downloads/releases/tag/app-v1.0.15",
+  "setup_tag": "app-v1.0.15"
 }
