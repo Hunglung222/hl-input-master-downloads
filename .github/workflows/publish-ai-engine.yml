@@ -1,0 +1,35 @@
+# 把 HL Input Master 內建 AI 引擎放上 Release「ai-v1」：官方 Ollama 拿掉 CUDA 檔案，其他原封不動。
+# 程式只認固定的 SHA-256（hunglung-handy-dict 的 src/ai_engine.rs），做出來不一樣就停，不會上傳。
+# 換版本：改這裡的 VERSION、SLIM_SHA256，和 ai-engine/build_slim.py 的 OFFICIAL_SHA256，程式也要一起出新版。
+name: Publish AI engine
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  TAG: ai-v1
+  VERSION: 0.40.26
+  SLIM_SHA256: f39c59f66f9d0baed0d3ab3cd68657d428d1c649a1ac19554663698a42a0a3e4
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下載官方檔案、做精簡版
+        run: |
+          OUT="HL-ai-engine-ollama-$VERSION-windows-x64.zip"
+          curl -fL --retry 3 -o official.zip "https://github.com/ollama/ollama/releases/download/v$VERSION/ollama-windows-amd64.zip"
+          python3 ai-engine/build_slim.py official.zip "$OUT"
+          echo "$SLIM_SHA256  $OUT" | sha256sum -c -
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+      - name: 上傳
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --latest=false --title "HL Input Master AI 引擎" --notes "HL Input Master 內建 AI 用的引擎，程式會自動下載，不用手動抓。內容是官方 Ollama（MIT 授權），拿掉只有 NVIDIA CUDA 用得到的檔案。"
+          gh release upload "$TAG" --clobber "$OUT"
